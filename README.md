@@ -155,17 +155,6 @@ Percentages are of that SP's own rows. Full output is in [`docs/sample_run/`](do
 
 ## What it would miss
 
-**Known gap on the sample data.** SP-C's status reasons include "PA Pending", "PRIOR AUTHORIZATION" and "Prior Auth Req" (34 rows) next to the standard "Prior Authorization". Genet does **not** flag this: the sprawl rule only fires above 15 distinct values and this file has exactly 15, and it cannot tell that "Prior Auth Req" means the same as "Prior Authorization". Fixing needs a per-SP vocabulary comparison and a human-approved synonym map.
-
-Other limits:
-
-- **Only checks what is written down.** Rules are explicit. Out-of-range copays (the file has $2,100 values), wrong NPIs, a quiet drop in an SP's record volume, or a ship date that is valid but wrong will all pass.
-- **Date ambiguity.** Dates are read as ISO first, then US `MM/DD/YYYY`. An SP that sends `DD/MM/YYYY` would be misread silently when the day is 12 or less.
-- **Dedupe keys on `record_id` only** and keeps the first row. On this file the 35 duplicate pairs are identical, so nothing is lost, but if duplicates ever differ, the later version is dropped without comment.
-- **The model can suppress an issue.** The Reviewer prompt lets it mark an issue "not worth keeping". It is logged in the audit trail, but the analyst does not see what was dropped on screen.
-- **Feedback at H1 changes wording and order, not routes.** Rejecting a plan with "email this one instead" will not flip it to an email.
-- **Fixes run on the whole file but are scoped by SP** for dates only; the dedupe and enum fixes are not SP-scoped.
-- **Emails are written to disk, not sent.** `contact_book.yaml` holds placeholder contacts. Wiring SMTP or SendGrid is one function in `agents/messenger.py`.
 - **One user, one session.** State lives in the Streamlit session. No login, no multi-user locking, no persistence between restarts beyond `runs/`.
 - **Excel only**, one workbook at a time, sized for tens of thousands of rows, not millions.
 
@@ -198,7 +187,7 @@ Each run writes to `genet/runs/<run_id>/` (gitignored): versioned `.xlsx` files,
 
 ## Design principles
 
-- **SQL for measurement, LLM for judgment, HITL for commitment.**
+- **Python functions for measurement, LLM for judgment, HITL for commitment.**
 - **Nothing writes to real data without H2.** The Fixer works on a copy, shows the diff, and commits only on approval.
 - **Agents hand off through typed objects.** `IssueList → RemediationPlan → FixDiff / EmailDraft`.
 - **Registry-driven.** Rules, fixes, routing and contacts are YAML, not code.
