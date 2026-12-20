@@ -1,0 +1,40 @@
+# Fix catalog — maps each rule_id to a deterministic fix function.
+# The Fixer looks up the rule_id here and calls the named function with params.
+# The function lives in tools/fix_functions.py.
+
+fixes:
+
+  schema_shape:
+    function: fix_schema_rename
+    description: "Rename variant columns to canonical names (e.g. rx_date -> ship_date). Add missing columns with nulls."
+    reversible: true
+
+  date_format_variance:
+    function: fix_normalize_dates
+    description: "Normalize all date columns to ISO YYYY-MM-DD. Try ISO first, fall back to US MM/DD/YYYY."
+    reversible: true
+
+  duplicate_records:
+    function: fix_drop_duplicates
+    description: "Drop duplicates on key_columns, keeping first occurrence."
+    reversible: true
+
+  status_reason_sprawl:
+    function: fix_canonicalize_enum
+    description: "Map status_reason variants to canonical set via fuzzy match."
+    reversible: true
+
+  shipped_without_ship_date:
+    function: null       # Cannot auto-fix: need SP to supply ship_date
+    description: "Requires SP coordination to supply missing ship_date values."
+    reversible: false
+
+  future_dates:
+    function: null       # Needs SP investigation — do not silently drop
+    description: "Requires SP to confirm whether dates are typos or legitimate future scheduling."
+    reversible: false
+
+  ship_before_referral:
+    function: null       # Data entry error at the SP, needs SP confirmation
+    description: "Requires SP to confirm correct date for the flagged rows."
+    reversible: false

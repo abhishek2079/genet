@@ -1,0 +1,21 @@
+# Routing rules — tells the Planner where each issue should go.
+# Logic:
+#   if the fix_catalog has a function for the rule_id -> Route A (auto-fix via Fixer)
+#   else -> Route B (escalate via Messenger)
+# These explicit overrides let the Planner also force escalation even when a fix exists.
+
+overrides:
+  # Format: rule_id: route_a | route_b | auto
+  # auto = use fix_catalog default
+  schema_shape: auto
+  date_format_variance: auto
+  duplicate_records: auto
+  status_reason_sprawl: auto
+  shipped_without_ship_date: route_b
+  future_dates: route_b
+  ship_before_referral: route_b
+
+# Severity thresholds that force escalation regardless of fix availability
+force_escalate_if:
+  severity: critical
+  affects_pct_of_rows_above: 10.0

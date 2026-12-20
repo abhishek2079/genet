@@ -1,0 +1,77 @@
+# DQ rulepack — rules the Reviewer runs on each uploaded file.
+# Each rule has: id, type, description, severity, params.
+# The Reviewer runs these against the dataset and emits one Issue per rule that trips.
+
+rules:
+
+  - id: schema_shape
+    type: schema_validation
+    description: "Validate that the file has the expected columns and types."
+    severity: critical
+    params:
+      expected_columns:
+        - patient_id
+        - sp_id
+        - record_id
+        - referral_date
+        - ship_date
+        - status
+        - status_reason
+        - payer_type
+        - copay_amount
+        - prescriber_npi
+
+  - id: date_format_variance
+    type: date_format_detect
+    description: "Detect inconsistent date formats across SPs (ISO vs US)."
+    severity: moderate
+    params:
+      columns: [referral_date, ship_date]
+      canonical_format: "ISO (YYYY-MM-DD)"
+
+  - id: duplicate_records
+    type: duplicate_detect
+    description: "Detect duplicate rows based on record_id."
+    severity: moderate
+    params:
+      key_columns: [record_id]
+
+  - id: status_reason_sprawl
+    type: enum_canonicalize
+    description: "Detect uncontrolled status_reason vocabulary (PA* variants, free text)."
+    severity: moderate
+    params:
+      column: status_reason
+      canonical_values:
+        - "Pending PA"
+        - "PA Approved"
+        - "PA Denied"
+        - "Awaiting Patient"
+        - "Shipped"
+        - "Cancelled by HCP"
+        - "Cancelled by Patient"
+        - "Insurance Denied"
+        - "High Copay"
+        - "Physician Decision"
+      max_allowed_variants: 15
+
+  - id: shipped_without_ship_date
+    type: referential_integrity
+    description: "Rows where status = Shipped but ship_date is null."
+    severity: critical
+    params:
+      condition: "status == 'Shipped' and ship_date.isnull()"
+
+  - id: future_dates
+    type: referential_integrity
+    description: "Rows with referral_date or ship_date in the future."
+    severity: moderate
+    params:
+      condition: "referral_date > today or ship_date > today"
+
+  - id: ship_before_referral
+    type: referential_integrity
+    description: "Rows where ship_date precedes referral_date (impossible)."
+    severity: critical
+    params:
+      condition: "ship_date < referral_date"

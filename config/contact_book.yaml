@@ -1,0 +1,23 @@
+# Contact book — SP data leads that the Messenger addresses escalation emails to.
+# Replace with real contacts for your deployment.
+
+contacts:
+  SP-A: { name: "Alex Kim",       email: "alex.kim@sp-a.example",     role: "Data Lead" }
+  SP-B: { name: "Brenda Ortiz",   email: "brenda@sp-b.example",       role: "Data Lead" }
+  SP-C: { name: "Chen Wu",        email: "chen.wu@sp-c.example",      role: "Data Lead" }
+  SP-D: { name: "Dana Patel",     email: "dana.patel@sp-d.example",   role: "Data Lead" }
+  SP-E: { name: "Erika Soto",     email: "erika@sp-e.example",        role: "Data Lead" }
+  SP-F: { name: "Farhan Ali",     email: "farhan@sp-f.example",       role: "Data Lead" }
+  SP-G: { name: "Grace Lin",      email: "grace.lin@sp-g.example",    role: "Data Lead" }
+  SP-H: { name: "Hiro Tanaka",    email: "hiro@sp-h.example",         role: "Data Lead" }
+  SP-I: { name: "Isabel Moreno",  email: "isabel@sp-i.example",       role: "Data Lead" }
+  SP-J: { name: "Jin Park",       email: "jin.park@sp-j.example",     role: "Data Lead" }
+
+default_cc:
+  - name: "Market Access"
+    email: "market-access@yourco.example"
+
+signature: |
+  Best,
+  Market Access Data Operations
+  [Your Name] · [Your Email]
