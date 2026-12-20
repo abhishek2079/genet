@@ -41,26 +41,27 @@ _US_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{2,4}$")
 
 
 def _rule_date_format_detect(df: pd.DataFrame, params: dict) -> dict | None:
-    formats_seen = set()
-    offenders = []
+    """Flag any non-ISO date value. Scans every row; counts distinct ROWS affected."""
+    formats_seen: set[str] = set()
+    offender_idx: set = set()
+    examples: list[dict] = []
     for col in params["columns"]:
         if col not in df.columns:
             continue
-        for v in df[col].dropna().astype(str).head(200):
+        for idx, v in df[col].dropna().astype(str).items():
             if _ISO_RE.match(v):
                 formats_seen.add("ISO")
-            elif _US_RE.match(v):
-                formats_seen.add("US")
-                offenders.append({col: v})
-            else:
-                formats_seen.add(f"OTHER:{v[:12]}")
-                offenders.append({col: v})
-    if len(formats_seen) <= 1 and "ISO" in formats_seen:
+                continue
+            formats_seen.add("US" if _US_RE.match(v) else f"OTHER:{v[:12]}")
+            offender_idx.add(idx)
+            if len(examples) < 5:
+                examples.append({col: v})
+    if not offender_idx:
         return None
     return {
-        "affected_row_count": len(offenders),
-        "affected_pct": round(100 * len(offenders) / max(len(df), 1), 2),
-        "example_rows": offenders[:5],
+        "affected_row_count": len(offender_idx),
+        "affected_pct": round(100 * len(offender_idx) / max(len(df), 1), 2),
+        "example_rows": examples,
         "extra": {"formats_detected": sorted(formats_seen)},
     }
 

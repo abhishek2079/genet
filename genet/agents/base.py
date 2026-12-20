@@ -23,11 +23,17 @@ class LLMClient:
                 raise RuntimeError("OPENAI_API_KEY is not set. Edit your .env file.")
             self._client = OpenAI(api_key=settings.OPENAI_API_KEY)
             self._model = settings.OPENAI_MODEL
+        elif self.provider == "offline":
+            # No API calls. Every agent catches the error below and uses its rule-based fallback.
+            self._client = None
+            self._model = "offline"
         else:
             raise RuntimeError(f"Unknown LLM_PROVIDER: {self.provider}")
 
     def complete(self, system: str, user: str, max_tokens: int = 2000, temperature: float = 0.2) -> str:
         """Single-turn completion. Returns the model's text."""
+        if self.provider == "offline":
+            raise RuntimeError("LLM_PROVIDER=offline: no model call made")
         if self.provider == "anthropic":
             resp = self._client.messages.create(
                 model=self._model,

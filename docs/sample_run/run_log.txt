@@ -1,0 +1,27 @@
+Mode: LLM_PROVIDER=offline
+Loaded 3,475 rows, 10 SPs
+
+[1] REVIEWER found 3 issues
+  - SP-B  date_format_variance         moderate   404 rows (100.0%)
+  - SP-D  duplicate_records            moderate    70 rows (20.35%)
+  - SP-H  shipped_without_ship_date    critical    15 rows (4.52%)
+
+[2] PLANNER drafted 3 items (2 auto-fix, 1 email)
+  - SP-B  date_format_variance         -> route_a_fix    fix_normalize_dates
+  - SP-D  duplicate_records            -> route_a_fix    fix_drop_duplicates
+  - SP-H  shipped_without_ship_date    -> route_b_email  email to SP-H data lead
+
+[HITL 1] plan approved (auto, sample run)
+
+[3] EXECUTE
+  FIX   SP-B date_format_variance: rows 3475->3475, removed 0, modified 404, cols ['referral_date', 'status_date', 'ship_date']
+        example SPB-00273: {'referral_date': ('08/13/2026', '2026-08-13'), 'status_date': ('08/14/2026', '2026-08-14')}
+        example SPB-00115: {'referral_date': ('05/24/2026', '2026-05-24'), 'status_date': ('08/27/2026', '2026-08-27'), 'ship_date': ('08/27/2026', '2026-08-27')}
+        [HITL 2] approved (auto, sample run)
+  FIX   SP-D duplicate_records: rows 3475->3440, removed 35, modified 0, cols []
+        [HITL 2] approved (auto, sample run)
+  EMAIL SP-H shipped_without_ship_date: to Hiro Tanaka <hiro@sp-h.example>, subject: Data quality issue in SP-H file, action needed
+        [HITL 2] approved (auto, sample run)
+
+[4] AUTO-VALIDATION: 1 issues remain (OPEN ITEMS)
+  - still open: Rows where status = Shipped but ship_date is null. (SP-H)

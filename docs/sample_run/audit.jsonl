@@ -1,0 +1,26 @@
+{"ts": "2026-12-20T16:43:10.453202Z", "event": "run.created", "run_id": "20261220-114310-524d"}
+{"ts": "2026-12-20T16:43:12.405033Z", "event": "run.ingested", "n_files": 1, "n_rows": 3475, "columns": ["sp_id", "record_id", "patient_id", "referral_date", "status_date", "status", "status_reason", "payer_type", "prescriber_npi", "prescriber_state", "ndc", "quantity", "days_supply", "ship_date", "copay_amount"]}
+{"ts": "2026-12-20T16:43:12.532996Z", "event": "reviewer.detected", "n_issues": 3, "issue_ids": ["sp-b_date_format_variance_096df5", "sp-d_duplicate_records_0fc866", "sp-h_shipped_without_ship_date_57f984"]}
+{"ts": "2026-12-20T16:43:12.533348Z", "event": "reviewer.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:12.533403Z", "event": "reviewer.completed", "n_final": 3}
+{"ts": "2026-12-20T16:43:12.540886Z", "event": "planner.candidates", "n": 3, "routes": {"sp-b_date_format_variance_096df5": "route_a_fix", "sp-d_duplicate_records_0fc866": "route_a_fix", "sp-h_shipped_without_ship_date_57f984": "route_b_email"}}
+{"ts": "2026-12-20T16:43:12.541071Z", "event": "planner.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:12.541125Z", "event": "planner.completed", "n_items": 3, "route_breakdown": {"route_a_fix": 2, "route_b_email": 1}}
+{"ts": "2026-12-20T16:43:12.541234Z", "event": "hitl.h1.approve", "n_items": 3}
+{"ts": "2026-12-20T16:43:12.566416Z", "event": "fixer.dry_run", "issue_id": "sp-b_date_format_variance_096df5", "fix_function": "fix_normalize_dates", "rows_before": 3475, "rows_after": 3475}
+{"ts": "2026-12-20T16:43:12.566631Z", "event": "fixer.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:12.878902Z", "event": "fixer.commit", "version_label": "v_1_sp-b_date_format_variance_096df5", "path": "/home/claude/genet/genet/runs/20261220-114310-524d/versions/v_1_sp-b_date_format_variance_096df5.xlsx"}
+{"ts": "2026-12-20T16:43:12.879010Z", "event": "hitl.h2.fix.approved", "issue_id": "sp-b_date_format_variance_096df5", "version_label": "v_1_sp-b_date_format_variance_096df5"}
+{"ts": "2026-12-20T16:43:12.887067Z", "event": "fixer.dry_run", "issue_id": "sp-d_duplicate_records_0fc866", "fix_function": "fix_drop_duplicates", "rows_before": 3475, "rows_after": 3440}
+{"ts": "2026-12-20T16:43:12.887326Z", "event": "fixer.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:13.145785Z", "event": "fixer.commit", "version_label": "v_2_sp-d_duplicate_records_0fc866", "path": "/home/claude/genet/genet/runs/20261220-114310-524d/versions/v_2_sp-d_duplicate_records_0fc866.xlsx"}
+{"ts": "2026-12-20T16:43:13.145907Z", "event": "hitl.h2.fix.approved", "issue_id": "sp-d_duplicate_records_0fc866", "version_label": "v_2_sp-d_duplicate_records_0fc866"}
+{"ts": "2026-12-20T16:43:13.151277Z", "event": "messenger.scaffold", "issue_id": "sp-h_shipped_without_ship_date_57f984", "to": "hiro@sp-h.example", "cc": ["market-access@yourco.example"]}
+{"ts": "2026-12-20T16:43:13.151431Z", "event": "messenger.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:13.151495Z", "event": "messenger.drafted", "issue_id": "sp-h_shipped_without_ship_date_57f984", "subject": "Data quality issue in SP-H file, action needed"}
+{"ts": "2026-12-20T16:43:13.151671Z", "event": "messenger.sent", "issue_id": "sp-h_shipped_without_ship_date_57f984", "path": "/home/claude/genet/genet/runs/20261220-114310-524d/emails/sp-h_shipped_without_ship_date_57f984.txt"}
+{"ts": "2026-12-20T16:43:13.151704Z", "event": "hitl.h2.email.approved", "issue_id": "sp-h_shipped_without_ship_date_57f984"}
+{"ts": "2026-12-20T16:43:13.266600Z", "event": "reviewer.detected", "n_issues": 1, "issue_ids": ["sp-h_shipped_without_ship_date_1fc5fa"]}
+{"ts": "2026-12-20T16:43:13.266801Z", "event": "reviewer.llm_error", "error": "LLM_PROVIDER=offline: no model call made"}
+{"ts": "2026-12-20T16:43:13.266847Z", "event": "reviewer.completed", "n_final": 1}
+{"ts": "2026-12-20T16:43:13.523491Z", "event": "validation.completed", "n_remaining_issues": 1}

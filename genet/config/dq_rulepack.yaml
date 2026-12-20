@@ -26,7 +26,7 @@ rules:
     description: "Detect inconsistent date formats across SPs (ISO vs US)."
     severity: moderate
     params:
-      columns: [referral_date, ship_date]
+      columns: [referral_date, status_date, ship_date]
       canonical_format: "ISO (YYYY-MM-DD)"
 
   - id: duplicate_records

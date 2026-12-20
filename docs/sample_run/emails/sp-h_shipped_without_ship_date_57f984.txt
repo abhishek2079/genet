@@ -1,0 +1,20 @@
+To: Hiro Tanaka <hiro@sp-h.example>
+Cc: market-access@yourco.example
+Subject: Data quality issue in SP-H file, action needed
+
+Hi Hiro,
+
+Flagging a data-quality issue in your most recent dispense file for Brand Z:
+
+- Rule: shipped_without_ship_date
+- Severity: critical
+- Rows affected: 15 (4.52%)
+
+Please investigate and resend a corrected file at your earliest convenience.
+
+Best,
+Market Access Data Operations
+[Your Name] · [Your Email]
+
+Attachments:
+  - sp-h_shipped_without_ship_date_57f984_evidence.json: 15 example row(s) illustrating the issue

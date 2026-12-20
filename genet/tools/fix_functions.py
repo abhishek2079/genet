@@ -58,23 +58,35 @@ def fix_schema_rename(df: pd.DataFrame, params: dict | None = None) -> tuple[pd.
 
 
 def fix_normalize_dates(df: pd.DataFrame, params: dict | None = None) -> tuple[pd.DataFrame, dict]:
-    """Coerce date columns to ISO (YYYY-MM-DD). Try ISO first, fall back to US."""
+    """Coerce date columns to ISO (YYYY-MM-DD). Try ISO first, fall back to US.
+
+    Only rows whose value is not already ISO are touched. Returns per-column and
+    total counts of values actually rewritten.
+    """
     df = df.copy()
-    cols = (params or {}).get("columns") or ["referral_date", "ship_date"]
+    cols = (params or {}).get("columns") or ["referral_date", "status_date", "ship_date"]
+    sp_id = (params or {}).get("sp_id")
+    scope = (df["sp_id"] == sp_id) if (sp_id and "sp_id" in df.columns) else pd.Series(True, index=df.index)
     normalized = {}
+    total = 0
     for c in cols:
         if c not in df.columns:
             continue
-        # First try ISO
-        iso = pd.to_datetime(df[c], format="%Y-%m-%d", errors="coerce")
-        # Fallback: US style for still-null
-        us = pd.to_datetime(df[c], format="%m/%d/%Y", errors="coerce")
-        general = pd.to_datetime(df[c], errors="coerce")
+        orig = df[c]
+        as_text = orig.astype("string")
+        iso = pd.to_datetime(as_text, format="%Y-%m-%d", errors="coerce")
+        us = pd.to_datetime(as_text, format="%m/%d/%Y", errors="coerce")
+        general = pd.to_datetime(as_text, errors="coerce")
         combined = iso.fillna(us).fillna(general)
-        changed = int((combined.astype(str) != df[c].astype(str)).sum())
-        df[c] = combined.dt.strftime("%Y-%m-%d")
-        normalized[c] = {"rows_changed": changed}
-    return df, {"normalized": normalized}
+        new_text = combined.dt.strftime("%Y-%m-%d").astype("string")
+        # A value is "changed" only if it was non-null, parsed, and the text differs
+        changed_mask = scope & as_text.notna() & combined.notna() & (new_text != as_text)
+        unparseable = int((scope & as_text.notna() & combined.isna()).sum())
+        df.loc[changed_mask, c] = new_text[changed_mask]
+        n = int(changed_mask.sum())
+        total += n
+        normalized[c] = {"rows_changed": n, "unparseable_left_as_is": unparseable}
+    return df, {"normalized": normalized, "rows_changed": total}
 
 
 def fix_drop_duplicates(df: pd.DataFrame, params: dict | None = None) -> tuple[pd.DataFrame, dict]:
