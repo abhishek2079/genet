@@ -22,17 +22,20 @@ class PlannerAgent(Agent):
                         routes={c.issue_id: c.route for c in candidates})
 
         payload = {
-            "issues": [i.model_dump() for i in issue_list.issues],
+            "issues": [{**i.model_dump(exclude={"example_rows"}), "example_rows": i.example_rows[:2]}
+                       for i in issue_list.issues],
             "candidate_plan_items": [c.model_dump() for c in candidates],
         }
         if feedback:
             payload["analyst_feedback_from_previous_round"] = feedback
 
         try:
-            response = self._ask(payload, max_tokens=3000)
+            response = self._ask(payload, max_tokens=1200)
         except Exception as e:
             audit_trail.log(run_dir, "planner.llm_error", error=str(e))
             response = {"summary": "(LLM unavailable; using default order.)", "ordered_items": []}
+
+        audit_trail.log(run_dir, "planner.llm_latency", seconds=self.last_latency_s)
 
         # Merge LLM rationale + ordering back into the items
         rationale_by_id = {}

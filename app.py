@@ -148,7 +148,7 @@ if state.stage == Stage.UPLOAD:
         if st.button("Ingest and Review", type="primary", disabled=not files):
             with st.spinner("Ingesting files…"):
                 flow.ingest_uploads(state, files)
-            with st.spinner("Reviewer: profiling and running DQ rule pack…"):
+            with st.spinner("Reviewer: running the rule pack, then asking the model to write up findings (can take 10 to 20 seconds)…"):
                 flow.run_reviewer(state)
             st.rerun()
     with col_b:
@@ -187,7 +187,7 @@ if state.stage == Stage.REVIEWED:
 
         st.divider()
         if st.button("Plan remediation", type="primary"):
-            with st.spinner("Planner: matching fixes, routing, ordering…"):
+            with st.spinner("Planner: routing is instant; the model is writing the rationale (10 to 20 seconds)…"):
                 flow.run_planner(state)
             st.rerun()
 

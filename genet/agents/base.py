@@ -15,8 +15,8 @@ class LLMClient:
             from anthropic import Anthropic
             if not settings.ANTHROPIC_API_KEY:
                 raise RuntimeError("ANTHROPIC_API_KEY is not set. Edit your .env file.")
-            self._client = Anthropic(api_key=settings.ANTHROPIC_API_KEY)
-            self._model = settings.ANTHROPIC_MODEL
+            self._client = Anthropic(api_key=settings.ANTHROPIC_API_KEY, timeout=settings.LLM_TIMEOUT_S, max_retries=1)
+            self._model = settings.ANTHROPIC_FAST_MODEL
         elif self.provider == "openai":
             from openai import OpenAI
             if not settings.OPENAI_API_KEY:
@@ -85,9 +85,16 @@ class Agent:
         self.llm = llm or LLMClient()
         self.system_prompt = load_prompt(self.prompt_name)
 
+    last_latency_s: float = 0.0
+
     def _ask(self, user_payload: str | dict, max_tokens: int = 2000) -> dict:
         """Call the LLM with the agent's system prompt + user payload; return parsed JSON."""
         if isinstance(user_payload, dict):
             user_payload = json.dumps(user_payload, default=str, indent=2)
-        raw = self.llm.complete(system=self.system_prompt, user=user_payload, max_tokens=max_tokens)
+        import time
+        t0 = time.time()
+        try:
+            raw = self.llm.complete(system=self.system_prompt, user=user_payload, max_tokens=max_tokens)
+        finally:
+            self.last_latency_s = round(time.time() - t0, 1)
         return extract_json(raw)
