@@ -24,12 +24,21 @@ def _sample_before_after(before: pd.DataFrame, after: pd.DataFrame, n: int = 5) 
 def fix_schema_rename(df: pd.DataFrame, params: dict | None = None) -> tuple[pd.DataFrame, dict]:
     """Rename common variant columns to canonical names; add missing columns as null."""
     ALIASES = {
+        # Date columns
         "rx_date": "ship_date", "dispense_date": "ship_date",
+        # Patient
         "patient": "patient_id", "patientid": "patient_id",
-        "sp": "sp_id", "sp_name": "sp_id",
+        # SP (handle common pharma dataset names)
+        "sp": "sp_id", "sp_name": "sp_id", "sp_code": "sp_id",
+        "specialty_pharmacy": "sp_id", "specialtypharmacy": "sp_id",
+        # Record
         "record": "record_id",
+        # Payer
         "payer": "payer_type",
-        "copay": "copay_amount",
+        # Copay — the PharmaAI take-home uses patient_copay_usd
+        "copay": "copay_amount", "patient_copay_usd": "copay_amount",
+        "patient_copay": "copay_amount", "copay_usd": "copay_amount",
+        # NPI
         "npi": "prescriber_npi", "hcp_npi": "prescriber_npi",
     }
     EXPECTED = ["patient_id", "sp_id", "record_id", "referral_date", "ship_date",

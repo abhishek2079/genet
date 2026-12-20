@@ -22,17 +22,17 @@ def load_rulepack() -> dict:
 # ---------- individual rule runners ----------
 
 def _rule_schema_shape(df: pd.DataFrame, params: dict) -> dict | None:
+    """Only fire on MISSING required columns. Extra columns are informational, not a DQ issue."""
     expected = set(params["expected_columns"])
     actual = set(df.columns)
     missing = expected - actual
-    extra = actual - expected
-    if not missing and not extra:
+    if not missing:
         return None
     return {
         "affected_row_count": 0,
         "affected_pct": 0.0,
         "example_rows": [],
-        "extra": {"missing_columns": sorted(missing), "extra_columns": sorted(extra)},
+        "extra": {"missing_columns": sorted(missing)},
     }
 
 
@@ -81,25 +81,60 @@ def _rule_duplicate_detect(df: pd.DataFrame, params: dict) -> dict | None:
 
 
 def _rule_enum_canonicalize(df: pd.DataFrame, params: dict) -> dict | None:
+    """Fire only when distinct variant count exceeds max_allowed.
+    Use fuzzy matching so case/whitespace/punctuation variants don't count as separate.
+    Affected rows = rows whose value has no close match in the canonical set.
+    """
+    from difflib import get_close_matches
+
     col = params["column"]
-    canonical = set(params["canonical_values"])
+    canonical_list = list(params["canonical_values"])
+    canonical_norm = {_normalize_enum(c): c for c in canonical_list}
     max_allowed = params.get("max_allowed_variants", 15)
+
     if col not in df.columns:
         return None
+
     values = df[col].dropna().astype(str).unique()
-    non_canonical = [v for v in values if v not in canonical]
-    if len(values) <= max_allowed and not non_canonical:
+    if len(values) <= max_allowed:
         return None
-    offenders = df[df[col].isin(non_canonical)]
+
+    # Classify each variant as canonical / fuzzy-matchable / unmatched
+    unmatched = []
+    fuzzy_mapped = []
+    for v in values:
+        vn = _normalize_enum(v)
+        if vn in canonical_norm:
+            continue  # exact (normalized) match
+        match = get_close_matches(vn, list(canonical_norm.keys()), n=1, cutoff=0.75)
+        if match:
+            fuzzy_mapped.append((v, canonical_norm[match[0]]))
+        else:
+            unmatched.append(v)
+
+    offenders = df[df[col].isin(unmatched)] if unmatched else df.iloc[:0]
+
     return {
         "affected_row_count": int(len(offenders)),
         "affected_pct": round(100 * len(offenders) / max(len(df), 1), 2),
         "example_rows": offenders.head(5).to_dict(orient="records"),
         "extra": {
             "n_variants_seen": int(len(values)),
-            "non_canonical_variants": sorted(non_canonical)[:20],
+            "max_allowed": max_allowed,
+            "n_fuzzy_mapped_variants": len(fuzzy_mapped),
+            "n_unmatched_variants": len(unmatched),
+            "unmatched_variants": sorted(unmatched)[:20],
+            "fuzzy_mapping_examples": fuzzy_mapped[:10],
         },
     }
+
+
+def _normalize_enum(v: str) -> str:
+    """Lowercase, strip, collapse whitespace and underscores for fuzzy matching."""
+    s = str(v).strip().lower()
+    for ch in ["_", "-", ".", ","]:
+        s = s.replace(ch, " ")
+    return " ".join(s.split())
 
 
 def _rule_referential_integrity(df: pd.DataFrame, params: dict) -> dict | None:
