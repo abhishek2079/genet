@@ -1,4 +1,4 @@
-"""RunState — the whole state of one remediation run, held in Streamlit session."""
+"""RunState, the whole state of one remediation run, held in Streamlit session."""
 from __future__ import annotations
 from enum import Enum
 from pathlib import Path

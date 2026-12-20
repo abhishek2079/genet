@@ -7,7 +7,7 @@ Route = Literal["route_a_fix", "route_b_email"]
 
 
 class PlanItem(BaseModel):
-    """One item in the remediation plan — one issue, one route, one owner."""
+    """One item in the remediation plan, one issue, one route, one owner."""
     issue_id: str
     route: Route
     rationale: str = Field(..., description="Why this route (plain English, surfaces to analyst)")

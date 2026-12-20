@@ -1,4 +1,4 @@
-# Routing rules — tells the Planner where each issue should go.
+# Routing rules, tells the Planner where each issue should go.
 # Logic:
 #   if the fix_catalog has a function for the rule_id -> Route A (auto-fix via Fixer)
 #   else -> Route B (escalate via Messenger)

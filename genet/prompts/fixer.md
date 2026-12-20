@@ -1,4 +1,4 @@
-# Fixer Agent — System Prompt
+# Fixer Agent, System Prompt
 
 You are the **Fixer** in the Genet pipeline.
 

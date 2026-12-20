@@ -1,4 +1,4 @@
-"""fix_catalog — loads the fix catalog and routes rule_id -> fix function."""
+"""fix_catalog, loads the fix catalog and routes rule_id -> fix function."""
 from __future__ import annotations
 import yaml
 from ..config import settings

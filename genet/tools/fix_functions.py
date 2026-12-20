@@ -1,4 +1,4 @@
-"""fix_functions — the deterministic Python functions that the Fixer can call.
+"""fix_functions, the deterministic Python functions that the Fixer can call.
 
 Each function takes (df, params) -> (new_df, change_summary) and makes NO
 assumptions about state outside its arguments. Deterministic by construction.
@@ -35,7 +35,7 @@ def fix_schema_rename(df: pd.DataFrame, params: dict | None = None) -> tuple[pd.
         "record": "record_id",
         # Payer
         "payer": "payer_type",
-        # Copay — the PharmaAI take-home uses patient_copay_usd
+        # Copay, the PharmaAI take-home uses patient_copay_usd
         "copay": "copay_amount", "patient_copay_usd": "copay_amount",
         "patient_copay": "copay_amount", "copay_usd": "copay_amount",
         # NPI

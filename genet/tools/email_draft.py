@@ -1,4 +1,4 @@
-"""email_draft — contact book lookup + evidence pack builder for the Messenger."""
+"""email_draft, contact book lookup + evidence pack builder for the Messenger."""
 from __future__ import annotations
 import json
 from pathlib import Path

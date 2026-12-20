@@ -1,4 +1,4 @@
-"""message_drafting skill — Messenger's structural email building (contacts, evidence)."""
+"""message_drafting skill, Messenger's structural email building (contacts, evidence)."""
 from __future__ import annotations
 from pathlib import Path
 from ..tools import email_draft

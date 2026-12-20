@@ -1,4 +1,4 @@
-"""audit_trail — append-only JSONL log of every tool call, LLM call, and HITL decision."""
+"""audit_trail, append-only JSONL log of every tool call, LLM call, and HITL decision."""
 from __future__ import annotations
 import json
 from datetime import datetime

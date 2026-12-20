@@ -1,4 +1,4 @@
-"""Reviewer Agent — runs DQ rulepack and asks LLM to narrate each issue."""
+"""Reviewer Agent, runs DQ rulepack and asks LLM to narrate each issue."""
 from __future__ import annotations
 from pathlib import Path
 import pandas as pd

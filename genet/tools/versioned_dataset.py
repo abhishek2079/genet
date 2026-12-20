@@ -1,4 +1,4 @@
-"""versioned_dataset — read raw uploads; write cleaned versions to runs/<run_id>/."""
+"""versioned_dataset, read raw uploads; write cleaned versions to runs/<run_id>/."""
 from __future__ import annotations
 from pathlib import Path
 import pandas as pd

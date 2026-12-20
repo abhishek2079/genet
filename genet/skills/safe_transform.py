@@ -1,4 +1,4 @@
-"""safe_transform skill — Fixer's apply-with-diff capability."""
+"""safe_transform skill, Fixer's apply-with-diff capability."""
 from __future__ import annotations
 import pandas as pd
 from ..tools import fix_catalog, fix_functions

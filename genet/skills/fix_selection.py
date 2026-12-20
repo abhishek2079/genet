@@ -1,4 +1,4 @@
-"""fix_selection skill — for the Planner. Maps issue -> candidate fix + route."""
+"""fix_selection skill, for the Planner. Maps issue -> candidate fix + route."""
 from __future__ import annotations
 from ..tools import fix_catalog, routing_rules
 from ..models.issue import Issue

@@ -1,4 +1,4 @@
-# Fix catalog — maps each rule_id to a deterministic fix function.
+# Fix catalog, maps each rule_id to a deterministic fix function.
 # The Fixer looks up the rule_id here and calls the named function with params.
 # The function lives in tools/fix_functions.py.
 
@@ -30,7 +30,7 @@ fixes:
     reversible: false
 
   future_dates:
-    function: null       # Needs SP investigation — do not silently drop
+    function: null       # Needs SP investigation, do not silently drop
     description: "Requires SP to confirm whether dates are typos or legitimate future scheduling."
     reversible: false
 

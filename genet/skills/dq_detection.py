@@ -1,4 +1,4 @@
-"""dq_detection skill — runs the full rulepack, returns Issue list grouped by SP."""
+"""dq_detection skill, runs the full rulepack, returns Issue list grouped by SP."""
 from __future__ import annotations
 import pandas as pd
 from ..tools import dq_rulepack

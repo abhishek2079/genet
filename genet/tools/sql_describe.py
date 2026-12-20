@@ -1,4 +1,4 @@
-"""sql_describe — profile a dataframe via DuckDB SQL. Used for heavier aggregates."""
+"""sql_describe, profile a dataframe via DuckDB SQL. Used for heavier aggregates."""
 from __future__ import annotations
 import duckdb
 import pandas as pd

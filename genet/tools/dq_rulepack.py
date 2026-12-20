@@ -1,4 +1,4 @@
-"""dq_rulepack — loads DQ rules from YAML and runs them against a dataframe.
+"""dq_rulepack, loads DQ rules from YAML and runs them against a dataframe.
 
 Runs deterministic rule-based checks. The Reviewer then wraps the results with
 LLM-generated narrative (description, severity rationale).

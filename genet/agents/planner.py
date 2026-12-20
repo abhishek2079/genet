@@ -1,4 +1,4 @@
-"""Planner Agent — builds candidate plan from routing rules, then LLM narrates/orders."""
+"""Planner Agent, builds candidate plan from routing rules, then LLM narrates/orders."""
 from __future__ import annotations
 from pathlib import Path
 

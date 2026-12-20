@@ -1,4 +1,4 @@
-"""routing_rules — decides Route A (auto-fix) vs Route B (email) for each issue."""
+"""routing_rules, decides Route A (auto-fix) vs Route B (email) for each issue."""
 from __future__ import annotations
 import yaml
 

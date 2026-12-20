@@ -1,6 +1,6 @@
-# Genet — Data Quality Remediation Agent
+# Genet, Data Quality Remediation Agent
 
-Multi-agent system that ingests raw specialty pharmacy (SP) dispense data, identifies data-quality issues, plans remediation, and either auto-fixes the data or drafts an escalation email to the data lead — with human-in-the-loop approval at the two commit points.
+Multi-agent system that ingests raw specialty pharmacy (SP) dispense data, identifies data-quality issues, plans remediation, and either auto-fixes the data or drafts an escalation email to the data lead, with human-in-the-loop approval at the two commit points.
 
 Built as a reference implementation for pharma commercial data operations.
 
@@ -27,14 +27,14 @@ Excel upload  →  [1] Reviewer  →  [2] Planner  →  H1 Plan approval
 ```
 
 **Agents**
-- **Reviewer** — profiles each uploaded SP file, runs the DQ rule pack, produces an `IssueList`.
-- **Planner** — matches each issue to a fix pattern from the catalog, decides route (auto-fix vs email), drafts a `RemediationPlan`.
-- **Fixer** — executes deterministic pandas / SQL transforms on a working copy; produces a `FixDiff` for approval.
-- **Messenger** — drafts an `EmailDraft` to the SP data lead with evidence attached.
+- **Reviewer**, profiles each uploaded SP file, runs the DQ rule pack, produces an `IssueList`.
+- **Planner**, matches each issue to a fix pattern from the catalog, decides route (auto-fix vs email), drafts a `RemediationPlan`.
+- **Fixer**, executes deterministic pandas / SQL transforms on a working copy; produces a `FixDiff` for approval.
+- **Messenger**, drafts an `EmailDraft` to the SP data lead with evidence attached.
 
 **HITL gates**
-- **H1 — Plan approval** (required). Analyst reviews the whole plan before any work begins.
-- **H2 — Execute approval** (required). Per-issue approval of the actual change (fix diff or email draft) before it commits.
+- **H1, Plan approval** (required). Analyst reviews the whole plan before any work begins.
+- **H2, Execute approval** (required). Per-issue approval of the actual change (fix diff or email draft) before it commits.
 - **Close-out** is automated: Reviewer re-runs its DQ pack and alerts the analyst only if the fix did not land.
 
 ---
@@ -67,11 +67,11 @@ If you prefer OpenAI, set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` instead; se
 ## Using the app
 
 1. **Upload** one or more `.xlsx` dispense files on the home screen.
-2. **Review** — Genet profiles the file(s) and lists detected issues with severity.
-3. **Plan** — Genet proposes remediation for each issue, with route (auto-fix vs email-to-lead).
-4. **H1 — Approve plan** — read the plan; click Approve, or Reject/Modify with feedback (Planner regenerates).
-5. **H2 — Approve execute** — for each issue, review the actual change (row diff for fixes, draft text for emails); click Approve to commit.
-6. **Done** — cleaned `.xlsx` and audit log appear in `runs/<run_id>/`.
+2. **Review**, Genet profiles the file(s) and lists detected issues with severity.
+3. **Plan**, Genet proposes remediation for each issue, with route (auto-fix vs email-to-lead).
+4. **H1, Approve plan**, read the plan; click Approve, or Reject/Modify with feedback (Planner regenerates).
+5. **H2, Approve execute**, for each issue, review the actual change (row diff for fixes, draft text for emails); click Approve to commit.
+6. **Done**, cleaned `.xlsx` and audit log appear in `runs/<run_id>/`.
 
 ---
 
@@ -79,7 +79,7 @@ If you prefer OpenAI, set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` instead; se
 
 ```
 genet/
-├── app.py                        # Streamlit UI — the only thing users interact with
+├── app.py                        # Streamlit UI, the only thing users interact with
 ├── requirements.txt
 ├── .env.example
 ├── README.md

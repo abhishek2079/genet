@@ -1,4 +1,4 @@
-"""profiling skill — gives the Reviewer a one-call dataset summary."""
+"""profiling skill, gives the Reviewer a one-call dataset summary."""
 from __future__ import annotations
 import pandas as pd
 from ..tools import pandas_profile, sql_describe

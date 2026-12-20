@@ -1,4 +1,4 @@
-"""flow — deterministic orchestrator. Streamlit calls these functions to advance the state."""
+"""flow, deterministic orchestrator. Streamlit calls these functions to advance the state."""
 from __future__ import annotations
 import uuid
 from datetime import datetime

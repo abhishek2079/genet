@@ -1,4 +1,4 @@
-"""Messenger Agent — scaffolds an email; LLM writes subject + body."""
+"""Messenger Agent, scaffolds an email; LLM writes subject + body."""
 from __future__ import annotations
 from pathlib import Path
 
@@ -28,7 +28,7 @@ class MessengerAgent(Agent):
             scaffold.body = response.get("body", "")
         except Exception as e:
             audit_trail.log(run_dir, "messenger.llm_error", error=str(e))
-            scaffold.subject = f"Data quality issue in {issue.sp_id} file — action needed"
+            scaffold.subject = f"Data quality issue in {issue.sp_id} file, action needed"
             scaffold.body = (
                 f"Flagging a data-quality issue in your most recent dispense file for Brand Z:\n\n"
                 f"- Rule: {issue.rule_id}\n"

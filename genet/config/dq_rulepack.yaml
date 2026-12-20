@@ -1,4 +1,4 @@
-# DQ rulepack — rules the Reviewer runs on each uploaded file.
+# DQ rulepack, rules the Reviewer runs on each uploaded file.
 # Each rule has: id, type, description, severity, params.
 # The Reviewer runs these against the dataset and emits one Issue per rule that trips.
 

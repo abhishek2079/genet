@@ -1,4 +1,4 @@
-"""Fixer Agent — runs deterministic fix on a copy; LLM narrates the diff."""
+"""Fixer Agent, runs deterministic fix on a copy; LLM narrates the diff."""
 from __future__ import annotations
 from pathlib import Path
 import pandas as pd
@@ -30,7 +30,7 @@ class FixerAgent(Agent):
                     {"issue": issue.model_dump(), "fix_diff": diff.model_dump()},
                     max_tokens=800,
                 )
-                diff.description = f"{response.get('headline', diff.description)} — {response.get('detail', '')}".strip(" —")
+                diff.description = f"{response.get('headline', diff.description)}, {response.get('detail', '')}".strip(" , ")
                 if not response.get("ready_to_commit", True):
                     diff.warnings.append("LLM flagged this diff for extra review before commit.")
             except Exception as e:

@@ -1,4 +1,4 @@
-"""pandas_profile — quick dataset profile returned as a dict."""
+"""pandas_profile, quick dataset profile returned as a dict."""
 from __future__ import annotations
 import pandas as pd
 

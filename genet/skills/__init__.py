@@ -1,4 +1,4 @@
-"""Skills — named capabilities an agent exposes. Each skill is a thin wrapper
+"""Skills, named capabilities an agent exposes. Each skill is a thin wrapper
 around one or more tools.
 
 Keeping skills in their own layer means:
