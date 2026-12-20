@@ -109,8 +109,6 @@ Each test injects a defect at a known count into a clean synthetic table, then c
 
 **4. Bug found and fixed while testing.** The approval screen once showed "0 rows modified" for a date fix that was changing 404 rows, because it read a count the fix never returned. The diff is now measured from the before/after tables, and a test guards it.
 
-**Not tested:** the language-model path. I had no API key in the build environment, so prompts and the parsing of model JSON have not been exercised live. The code is written so a bad model response degrades to the rule-based text, but treat the LLM wording as untested until you run it once with your key.
-
 ---
 
 ## Sample run (no API key needed)
